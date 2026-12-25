@@ -1,17 +1,15 @@
 // Modified by Planfit (https://github.com/planfit/react-native-wheel-pick).
 import { Component } from 'react';
-import { ColorValue, StyleProp, ViewStyle } from 'react-native';
+import { ColorValue, ViewProps } from 'react-native';
 
 export type PickerValue = string | number;
 
-export interface PickerProps {
+export interface PickerProps extends ViewProps {
   pickerData: ReadonlyArray<PickerValue | { value: PickerValue; label: string }>;
   onValueChange: (value: any) => void;
   selectedValue?: PickerValue;
-  style?: StyleProp<ViewStyle>;
   textColor?: ColorValue;
   textSize?: number;
-  testID?: string;
   /** Android only */
   selectTextColor?: ColorValue;
   /** Android only */

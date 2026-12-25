@@ -69,6 +69,12 @@ class ItemSelectedEvent extends Event<ItemSelectedEvent> {
         return EVENT_NAME;
     }
 
+    // Every selection must reach JS, so do not merge pending events.
+    @Override
+    public boolean canCoalesce() {
+        return false;
+    }
+
     @Override
     protected WritableMap getEventData() {
         WritableMap eventData = Arguments.createMap();

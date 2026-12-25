@@ -64,6 +64,13 @@ import { Picker } from 'react-native-wheel-pick';
 - iOS uses [@react-native-picker/picker](https://github.com/react-native-picker/picker).
 - Android uses WheelPicker of [AigeStudio](https://github.com/AigeStudio/WheelPicker).
 
+## Test
+
+```
+npm install --legacy-peer-deps
+npm test
+```
+
 ## How to change Font Family for Android
 
 1. Goto `android/app/src/main/res/values/styles.xml`
