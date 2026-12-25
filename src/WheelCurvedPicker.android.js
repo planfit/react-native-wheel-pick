@@ -1,10 +1,6 @@
+// Modified by Planfit (https://github.com/planfit/react-native-wheel-pick).
 import React, { PureComponent } from 'react';
 import { requireNativeComponent, View } from 'react-native';
-// import { ColorPropType, ViewPropTypes as RNViewPropTypes, } from 'deprecated-react-native-prop-types'
-import PropTypes from 'prop-types';
-
-// const ViewPropTypes = RNViewPropTypes || View.propTypes;
-let firstTimeOnChange = true
 
 const stateFromProps = (props) => {
   let selectedIndex = 0;
@@ -21,16 +17,6 @@ const stateFromProps = (props) => {
 };
 
 class WheelCurvedPicker extends PureComponent {
-  static propTypes = {
-    // ...ViewPropTypes,
-    data: PropTypes.array,
-    // textColor: ColorPropType,
-    textSize: PropTypes.number,
-    onValueChange: PropTypes.func.isRequired,
-    selectedValue: PropTypes.any,
-    // selectedIndex: PropTypes.number,
-  };
-
   static defaultProps = {
     textSize: 26,
     textColor: '#333',
@@ -41,10 +27,7 @@ class WheelCurvedPicker extends PureComponent {
   }
 
   onValueChange = ({ nativeEvent: { data } }) => {
-    this.props.onValueChange(data); 
-    if(firstTimeOnChange) {
-      return firstTimeOnChange = false
-    }
+    this.props.onValueChange(data);
   }
 
   // componentDidMount() {
@@ -70,11 +53,6 @@ class WheelCurvedPicker extends PureComponent {
 }
 
 class Item extends PureComponent {
-  static propTypes = {
-    value: PropTypes.any.isRequired,
-    label: PropTypes.string.isRequired,
-  };
-
   // These items don't get rendered directly.
   render = () => <></>;
 }

@@ -1,9 +1,4 @@
-buildscript {
-    repositories {
-        maven { url "https://jitpack.io" }
-    }
-}
-
+// Modified by Planfit (https://github.com/planfit/react-native-wheel-pick).
 apply plugin: 'com.android.library'
 
 def safeExtGet(prop, fallback) {
@@ -25,11 +20,6 @@ android {
     defaultConfig {
         minSdkVersion safeExtGet('minSdkVersion', 26)
         targetSdkVersion safeExtGet('targetSdkVersion', 36)
-        buildConfigField("boolean", "IS_NEW_ARCHITECTURE_ENABLED", isNewArchitectureEnabled().toString())
-    }
-
-    buildFeatures {
-        buildConfig true
     }
 }
 
