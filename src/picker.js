@@ -1,10 +1,8 @@
+// Modified by Planfit (https://github.com/planfit/react-native-wheel-pick).
 import React, { Component } from 'react';
 import { StyleSheet, View, Text, Platform } from 'react-native';
-// import { ColorPropType, ViewPropTypes as RNViewPropTypes, } from 'deprecated-react-native-prop-types'
-import PropTypes from 'prop-types';
 import WheelCurvedPicker from './WheelCurvedPicker';
 
-// const ViewPropTypes = RNViewPropTypes || View.propTypes;
 const PickerItem = WheelCurvedPicker.Item;
 
 const styles = StyleSheet.create({
@@ -16,16 +14,6 @@ const styles = StyleSheet.create({
 
 
 export default class Picker extends Component {
-  static propTypes = {
-    // textColor: ColorPropType,
-    textSize: PropTypes.number,
-    // itemStyle: ViewPropTypes.style,
-    onValueChange: PropTypes.func.isRequired,
-    pickerData: PropTypes.array.isRequired,
-    // style: ViewPropTypes.style,
-    selectedValue: PropTypes.any,
-  };
-
   static defaultProps = {
     textColor: '#333',
     textSize: 26,
@@ -54,8 +42,6 @@ export default class Picker extends Component {
   validateDeprecateProps = (oldProp = 'curtain', newProp = '') => {
     if(this.props){
       if(typeof this.props[oldProp] !== 'undefined'){
-        this.props[oldProp] = undefined;
-
         if(newProp === ''){
           console.warn(`react-native-wheel-pick : "${oldProp}" Prop was deprecated. Please remove it for improve native performance.`)
         } else {
@@ -89,9 +75,9 @@ export default class Picker extends Component {
       propsForWeb.textsize = propsForWeb.textSize
 
       propsForWeb.selecttextcolor = propsForWeb.selectTextColor
-      propsForWeb.isshowselectbackground = propsForWeb.isShowSelectBackground.toString()
+      propsForWeb.isshowselectbackground = propsForWeb.isShowSelectBackground?.toString()
       propsForWeb.selectbackgroundcolor = propsForWeb.selectBackgroundColor
-      propsForWeb.isshowselectline = propsForWeb.isShowSelectLine.toString()
+      propsForWeb.isshowselectline = propsForWeb.isShowSelectLine?.toString()
       propsForWeb.selectlinecolor = propsForWeb.selectLineColor
       propsForWeb.selectlinesize = propsForWeb.selectLineSize
 

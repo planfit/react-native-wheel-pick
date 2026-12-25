@@ -1,18 +1,29 @@
-'use strict';
+// Modified by Planfit (https://github.com/planfit/react-native-wheel-pick).
+import { Component } from 'react';
+import { ColorValue, ViewProps } from 'react-native';
 
-import { Platform } from 'react-native';
-import Picker from './picker';
-import DatePicker from './date-picker';
+export type PickerValue = string | number;
 
-let DatePickerComponent = DatePicker;
+export interface PickerProps extends ViewProps {
+  pickerData: ReadonlyArray<PickerValue | { value: PickerValue; label: string }>;
+  onValueChange: (value: any) => void;
+  selectedValue?: PickerValue;
+  textColor?: ColorValue;
+  textSize?: number;
+  /** Android only */
+  selectTextColor?: ColorValue;
+  /** Android only */
+  isShowSelectBackground?: boolean;
+  /** Android only */
+  selectBackgroundColor?: ColorValue;
+  /** Android only */
+  isShowSelectLine?: boolean;
+  /** Android only */
+  selectLineColor?: ColorValue;
+  /** Android only */
+  selectLineSize?: number;
+}
 
-export const registerCustomDatePickerIOS = (CustomDatePickerIOS) => {
-  if (Platform.OS === 'ios') {
-    DatePickerComponent = CustomDatePickerIOS;
-  }
-
-  return DatePickerComponent;
-};
-
-export const Picker;
-export const DatePicker;
+export declare class Picker extends Component<PickerProps> {
+  getValue(): any;
+}

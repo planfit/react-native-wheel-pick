@@ -14,3 +14,6 @@ https://github.com/wusuopu/react-native-wheel-picker
 
 This project contains code copied from @pinguinjkeke/react-native-wheel-datepicker:
 https://github.com/pinguinjkeke/react-native-wheel-datepicker
+
+Modified by Planfit (https://github.com/planfit/react-native-wheel-pick).
+See "Changes from upstream" in README.md.
